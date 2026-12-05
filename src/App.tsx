@@ -1,4 +1,4 @@
-import { links, profile, projects } from './content'
+import { profile, projects } from './content'
 
 export default function App() {
   return (
@@ -43,19 +43,6 @@ export default function App() {
               </article>
             ))}
           </div>
-        </section>
-
-        <section className="wrap" aria-labelledby="links-title">
-          <h2 id="links-title">링크</h2>
-          <ul className="links">
-            {links.map((l) => (
-              <li key={l.href}>
-                <a href={l.href} target="_blank" rel="noopener noreferrer">
-                  {l.label}
-                </a>
-              </li>
-            ))}
-          </ul>
         </section>
       </main>
 

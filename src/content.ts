@@ -1,5 +1,5 @@
 // 페이지에 보이는 모든 글은 이 파일에서 고친다.
-// 공개해도 되는 것만 적는다: 닉네임, 한 줄 소개, 작품 설명, GitHub 링크. (CLAUDE.md의 공개 페이지 규칙 참고)
+// 공개해도 되는 것만 적는다: 닉네임, 한 줄 소개, 작품 설명. (CLAUDE.md의 공개 페이지 규칙 참고)
 
 export type Project = {
   id: string
@@ -60,8 +60,4 @@ export const projects: Project[] = [
     tags: ['React', 'JavaScript', 'HTML5', '공개 API'],
     link: { label: '시작 페이지 열기', href: `${import.meta.env.BASE_URL}startpage/` },
   },
-]
-
-export const links = [
-  { label: 'GitHub', href: 'https://github.com/chajongman-dot' },
 ]
