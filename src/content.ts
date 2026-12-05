@@ -54,7 +54,7 @@ export const projects: Project[] = [
     points: [
       '현재 날씨, 시간별·일별 예보를 키 없는 공개 날씨 API로 실시간 표시',
       '국내 IT 뉴스, Hacker News, dev.to 탭을 오가며 기사 원문으로 바로 이동',
-      '시계와 검색바, 자주 가는 사이트 바로가기',
+      '시계와 검색바, 자주 가는 사이트 바로가기, 브라우저에 저장되는 할 일 목록',
       '빌드 없이 HTML 한 파일로 동작해서 어디에나 올려 쓸 수 있음',
     ],
     tags: ['React', 'JavaScript', 'HTML5', '공개 API'],
