@@ -8,12 +8,13 @@ export type Project = {
   points: string[]
   tags: string[]
   notice?: string
+  link?: { label: string; href: string }
 }
 
 export const profile = {
   nickname: '마이다스',
   tagline: '시스템 개발을 잘하는 아저씨',
-  intro: '필요한 일을 찾아 직접 만들어 쓰는 사람입니다. 아래는 최근에 만든 작품 두 가지입니다.',
+  intro: '필요한 일을 찾아 직접 만들어 쓰는 사람입니다. 아래는 최근에 만든 작품들입니다.',
 }
 
 export const projects: Project[] = [
@@ -44,6 +45,20 @@ export const projects: Project[] = [
     ],
     tags: ['React', 'TypeScript', 'Vite', '공공 데이터'],
     notice: '표시된 영업시간 등은 참고 정보이며 실제와 다를 수 있습니다. 방문 전 전화로 확인하세요.',
+  },
+  {
+    id: 'startpage',
+    title: '나만의 시작 페이지',
+    summary:
+      '브라우저를 열면 오늘의 수원 날씨와 기술 뉴스, 시계와 검색바를 한눈에 보여 주는 개인용 시작 페이지입니다.',
+    points: [
+      '현재 날씨, 시간별·일별 예보를 키 없는 공개 날씨 API로 실시간 표시',
+      '국내 IT 뉴스, Hacker News, dev.to 탭을 오가며 기사 원문으로 바로 이동',
+      '시계와 검색바, 자주 가는 사이트 바로가기',
+      '빌드 없이 HTML 한 파일로 동작해서 어디에나 올려 쓸 수 있음',
+    ],
+    tags: ['React', 'JavaScript', 'HTML5', '공개 API'],
+    link: { label: '시작 페이지 열기', href: `${import.meta.env.BASE_URL}startpage/` },
   },
 ]
 

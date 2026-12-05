@@ -34,6 +34,11 @@ export default function App() {
                     <li key={t}>{t}</li>
                   ))}
                 </ul>
+                {p.link && (
+                  <p className="card-link">
+                    <a href={p.link.href}>{p.link.label}</a>
+                  </p>
+                )}
                 {p.notice && <p className="notice">{p.notice}</p>}
               </article>
             ))}

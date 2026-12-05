@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>나의 시작 페이지</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+/* VOICE: 맑은 아침, 조용하고 정돈된 개인 대시보드
+   IDEA: 창가에 걸린 아침 하늘 한 조각 + 조간신문 기술면
+   PICTURE: 수원 하늘을 그린 날씨 카드 (해·구름·비를 SVG로), 시간대별 기온 띠
+   COLOUR and TYPE: 흰 바탕, 하늘색 #2f80ed 주색, 해 노랑 #ffb020 포인트 / Pretendard
+   LAYOUT: 위에 시계와 검색, 아래 왼쪽 날씨, 오른쪽 뉴스. 600px 미만은 한 줄로 */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f8fb,#0f1520);--card:light-dark(#ffffff,#172030);--ink:light-dark(#18202c,#e8eef7);
+--sub:light-dark(#5d6b7e,#9aa8bb);--line:light-dark(#e4e9f0,#26324a);--blue:light-dark(#2f80ed,#5fa2ff);
+--sky1:light-dark(#d9ecff,#1b2d4d);--sky2:light-dark(#f3f9ff,#16233a);--sun:#ffb020;--hover:light-dark(#f1f5fb,#1d2940)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,56px) max(4vw,16px) 40px}
+.top{text-align:center;margin-bottom:28px}
+.greet{color:var(--sub);font-size:17px;margin:0}
+.clock{font-size:clamp(56px,10vw,108px);font-weight:250;letter-spacing:-.03em;line-height:1.05;margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.clock small{font-size:.32em;color:var(--sub);font-weight:400;margin-left:.3em}
+.date{font-size:17px;color:var(--sub);margin:0}
+.search{display:flex;gap:8px;max-width:680px;margin:26px auto 0;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px;box-shadow:0 6px 24px -12px rgba(30,60,110,.25)}
+.search select{border:0;background:var(--hover);border-radius:999px;padding:0 14px;font:inherit;font-size:15px;color:var(--ink);height:44px}
+.search input{flex:1;border:0;background:transparent;font:inherit;font-size:17px;padding:0 10px;color:var(--ink);height:44px}
+.search input:focus{outline:none}
+.search button{border:0;background:var(--blue);color:#fff;border-radius:999px;padding:0 22px;height:44px;font-weight:600}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px auto 0;max-width:820px}
+.lk{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:15px;min-height:44px}
+.lk:hover{background:var(--hover)}
+.lk i{width:24px;height:24px;border-radius:7px;background:var(--sky1);color:var(--blue);font-style:normal;font-weight:700;display:grid;place-items:center;font-size:13px}
+.lk .x{border:0;background:none;color:var(--sub);padding:0 0 0 4px;font-size:16px;line-height:1}
+.addf{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.addf input{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 10px;font:inherit;font-size:16px;color:var(--ink);height:44px;width:160px}
+.ghost{border:1px dashed var(--line);background:transparent;border-radius:12px;padding:8px 14px;min-height:44px;color:var(--sub)}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 22px 0}
+.hd h2{font-size:20px;margin:0;font-weight:700}
+.meta{color:var(--sub);font-size:13px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.ref{border:1px solid var(--line);background:var(--card);border-radius:10px;width:36px;height:36px;display:grid;place-items:center}
+.sky{margin:14px;border-radius:18px;background:linear-gradient(160deg,var(--sky1),var(--sky2));padding:22px;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:center}
+.sky svg.big{width:120px;height:120px}
+.tmp{font-size:clamp(52px,7vw,72px);font-weight:300;line-height:1;letter-spacing:-.03em}
+.tmp sup{font-size:.4em;vertical-align:top;margin-left:2px}
+.desc{font-size:18px;font-weight:600;margin-top:6px}
+.hilo{color:var(--sub);font-size:15px}
+.facts{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.fact{background:light-dark(rgba(255,255,255,.7),rgba(255,255,255,.05));border-radius:12px;padding:8px 10px}
+.fact b{display:block;font-size:17px;white-space:nowrap}.fact span{font-size:13px;color:var(--sub)}
+.hours{display:flex;overflow-x:auto;gap:4px;padding:4px 14px 10px;scroll-snap-type:x mandatory}
+.hr{flex:none;width:58px;text-align:center;padding:8px 0;border-radius:12px;scroll-snap-align:start;font-size:14px}
+.hr svg{width:30px;height:30px;display:block;margin:4px auto}
+.hr .p{font-size:13px;color:var(--blue);min-height:18px}
+.days{padding:6px 22px 18px}
+.dy{display:grid;grid-template-columns:3.4em 32px 3em minmax(0,1fr) 2.6em 3em;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.dy svg{width:28px;height:28px}
+.dy .p{color:var(--blue);font-size:13px;text-align:right}
+.dy .lo{color:var(--sub);text-align:right}.dy .hi{text-align:right;font-weight:600}
+.bar{height:6px;border-radius:6px;background:var(--line);position:relative}
+.bar i{position:absolute;top:0;bottom:0;border-radius:6px;background:linear-gradient(90deg,#6fb5ff,var(--sun))}
+.tabs{display:flex;gap:6px;padding:14px 22px 4px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:0 16px;height:38px;font-size:15px}
+.tab[aria-selected=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.news{list-style:none;margin:0;padding:6px 10px 14px}
+.news li a{display:grid;grid-template-columns:2em minmax(0,1fr);gap:10px;padding:12px;border-radius:14px}
+.news li a:hover{background:var(--hover)}
+.news .n{color:var(--blue);font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.news .t{font-size:16.5px;font-weight:600;line-height:1.4}
+.news .s{font-size:13px;color:var(--sub);margin-top:3px}
+.note{font-size:13px;color:var(--sub);text-align:center;margin:18px 0 0}
+.msg{padding:28px 22px;color:var(--sub);text-align:center}
+.skel{height:16px;border-radius:8px;background:var(--hover);margin:14px 22px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.search select{padding:0 8px;font-size:14px}.search button{padding:0 14px}.sky{grid-template-columns:1fr;text-align:center;justify-items:center}.sky svg.big{width:96px;height:96px}
+.dy{grid-template-columns:3em 28px 2.6em minmax(0,1fr) 2.6em;font-size:14px}.dy .p{display:none}.hd{padding:16px 16px 0}}
+@media(prefers-reduced-motion:no-preference){.spin{animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}}
+</style>
+</head>
+<body>
+<div id="root"><div class="wrap"><p class="greet">시작 페이지를 불러오는 중…</p></div></div>
+<script id="snap">window.__SNAP__={"at":1796428485503,"news":{"ko":[{"t":"ESS로 살아나는 K배터리…美 보조금 빼도 돈 벌까","u":"https://it.chosun.com/news/articleView.html?idxno=3000000002641","s":"IT조선","time":1796425200000},{"t":"[12월4일] 알트먼이 예고한 2027년 'AI 르네상스'…누구나 '우주 최고의 지능' 활용","u":"https://www.aitimes.com/news/articleView.html?idxno=218097","s":"AI타임스","time":1796421600000},{"t":"배터리 14% 늘고 카메라 가로로…갤S27 윤곽","u":"https://it.chosun.com/news/articleView.html?idxno=3000000002624","s":"IT조선","time":1796421600000},{"t":"AI로 해킹도 일상화…획일적 보안 규제, 오히려 약점 될 수도","u":"https://it.chosun.com/news/articleView.html?idxno=3000000002683","s":"IT조선","time":1796420127000},{"t":"데이터 전송 넘어 AI 연산까지…진화하는 통신망","u":"https://it.chosun.com/news/articleView.html?idxno=3000000002496","s":"IT조선","time":1796418000000},{"t":"[플레이BN] 풍성하게 차린 판타지 서브컬처, 넥슨 ‘아주르 프로밀리아’","u":"https://byline.network/2026/12/3-499/","s":"바이라인네트워크","time":1796399489000},{"t":"[단독] 쿠팡 납품가, 이제 매달 다시 정한다…정산기한도 단축","u":"https://byline.network/2026/12/04_29218283/","s":"바이라인네트워크","time":1796377888000},{"t":"서브컬처에 꽂힌 게임사들…AGF 2026 역대 최대 개막","u":"https://byline.network/2026/12/4-513/","s":"바이라인네트워크","time":1796375838000},{"t":"정원엔시스, 김태권 대표 선임…AI·로봇 사업 강화","u":"https://byline.network/2026/12/zungwon-2/","s":"바이라인네트워크","time":1796375379000},{"t":"AI 비용이 몇 배로 늘었는데…CJ대한통운 “AI 더 쓰겠다”","u":"https://byline.network/2026/12/03_cjlogistics-2/","s":"바이라인네트워크","time":1796374801000},{"t":"클로드, 오픈AI 모델의 연구 활용해 90년 된 수학 난제에 반례 제시","u":"https://www.aitimes.com/news/articleView.html?idxno=218102","s":"AI타임스","time":1796374183000},{"t":"네이버·쿠팡·무신사, '피클' 등 외부 AI 에이전트 잇단 제한","u":"https://www.aitimes.com/news/articleView.html?idxno=218106","s":"AI타임스","time":1796372737000},{"t":"미니맥스, 중국산 AI 칩에 최적화한 2조7400억 매개변수 'M4' 공개","u":"https://www.aitimes.com/news/articleView.html?idxno=218100","s":"AI타임스","time":1796372465000},{"t":"MS, 1시간 음성을 6초 만에 텍스트로...'MAI 트랜스크라이브 2.5' 공개","u":"https://www.aitimes.com/news/articleView.html?idxno=218121","s":"AI타임스","time":1796371693000},{"t":"[기자의 눈] 이재명 정부도 ‘타다 금지법’의 길을 가려 하나","u":"https://byline.network/2026/12/1204-7/","s":"바이라인네트워크","time":1796371663000}],"hn":[{"t":"Did AI rediscover a cryptographic attack NSA had known since 2015?","u":"https://an.dywa.ng/ecc.html","s":"704점 · 댓글 499","time":1796400011000},{"t":"US banks are sharing Social Security numbers with advertising giants Reddit, X","u":"https://www.melurna.com/research/psa-online-forms-can-collect-your-data-even-if-you-never-hit-submit/","s":"628점 · 댓글 247","time":1796387872000},{"t":"Intellectual Debt After Generative AI","u":"https://www.noemamag.com/intellectual-debt-after-generative-ai/","s":"452점 · 댓글 331","time":1796369084000},{"t":"Avoiding embarrassment is getting expensive","u":"https://tornikeo.com/avoiding-embarrassment/","s":"428점 · 댓글 249","time":1796369358000},{"t":"CleanYourTV: Remove Ads and Bloat from Android TV and Google TV","u":"https://cleanyour.tv","s":"365점 · 댓글 138","time":1796399069000},{"t":"How I almost found the eMudhra d=4 Private Key","u":"https://blog.hboeck.de/archives/910-How-I-almost-found-the-eMudhra-d4-Private-Key.html","s":"340점 · 댓글 68","time":1796375731000},{"t":"Into which trinitarian heresy hath ye fallen?","u":"https://blesswrong.com","s":"309점 · 댓글 219","time":1796406534000},{"t":"Got PQC?","u":"https://www.gotpqc.com","s":"290점 · 댓글 155","time":1796385020000},{"t":"HN Jobs Trends","u":"https://hnjobs.mathieularose.com/","s":"288점 · 댓글 164","time":1796399877000},{"t":"An OS with no threads: The Actor Model","u":"https://www.timdbg.com/posts/dbgos-actor-model/","s":"282점 · 댓글 142","time":1796376853000},{"t":"Claude still falls for old jailbreak exploits","u":"https://spectrum.ieee.org/anthropic-ipo-security","s":"261점 · 댓글 139","time":1796407399000},{"t":"Show HN: Weavon, 99.93% Pandoc in 9.3 MB of Rust, 15-50x faster, PDF without TeX","u":"https://github.com/weavon/weavon","s":"204점 · 댓글 99","time":1796400199000}],"dev":[{"t":"Everyone Can Code Now: 8 Tips for Becoming a Senior Developer in the AI Era","u":"https://dev.to/sylwia-lask/everyone-can-code-now-8-tips-for-becoming-a-senior-developer-in-the-ai-era-3ig8","s":"Sylwia Laskowska · ♥ 243","time":1796027625000},{"t":"What to do when users create multiple accounts to abuse your AI","u":"https://dev.to/hiper2d/what-to-do-when-users-create-multiple-accounts-to-abuse-your-ai-3mb2","s":"Aliaksei Zelianouski · ♥ 99","time":1796062322000},{"t":"is-kit Reached 200 Stars ⭐🎉 It's No Longer Just My Project!","u":"https://dev.to/necoz/is-kit-reached-200-stars-its-no-longer-just-my-project-4l5f","s":"nyaomaru · ♥ 125","time":1796233813000},{"t":"What was your win this week?","u":"https://dev.to/devteam/what-was-your-win-this-week-2j2k","s":"Jess Lee · ♥ 75","time":1796392800000},{"t":"Her AI Studio's year-end fundraiser is live, and we'd love your help!","u":"https://dev.to/heraistudio/her-ai-studios-year-end-fundraiser-is-live-and-wed-love-your-help-25ha","s":"Jess Lee · ♥ 61","time":1796404451000},{"t":"2026 Developer Advent Calendars.","u":"https://dev.to/jarvisscript/2026-developer-advent-calendars-djd","s":"Chris Jarvis · ♥ 71","time":1796070593000},{"t":"Congrats to November's MLH x DEV Writing Challenge Winner!","u":"https://dev.to/devteam/congrats-to-novembers-mlh-x-dev-writing-challenge-winner-293e","s":"Jem · ♥ 52","time":1796411985000},{"t":"🍲 Welcome to the OSS Potluck Party! 🎉","u":"https://dev.to/necoz/welcome-to-the-oss-potluck-party-hcl","s":"nyaomaru · ♥ 135","time":1795959727000},{"t":"🗓️ Monthly Dev Report: November 2026","u":"https://dev.to/francistrdev/monthly-dev-report-november-2026-29ml","s":"FrancisTRᴅᴇᴠ · ♥ 117","time":1796050065000},{"t":"30 minutes, they said 😅","u":"https://dev.to/necoz/30-minutes-they-said-1h0h","s":"Antonio  · ♥ 74","time":1795854437000},{"t":"How I Turned Gemini Neon Into a Full Video Production Pipeline","u":"https://dev.to/googleai/how-i-turned-gemini-neon-into-a-full-video-production-pipeline-2k85","s":"Patrick Kelly · ♥ 37","time":1796312437000},{"t":"The Third Cup: A Place to Land","u":"https://dev.to/thethirdcup/the-third-cup-a-place-to-land-2kec","s":"xulingfeng · ♥ 107","time":1796289258000}]},"wx":{"current":{"time":"2026-12-05T08:45","temperature_2m":4.1,"apparent_temperature":0.8,"relative_humidity_2m":90,"weather_code":3,"wind_speed_10m":3.1,"is_day":1},"hourly":{"time":["2026-12-05T00:00","2026-12-05T01:00","2026-12-05T02:00","2026-12-05T03:00","2026-12-05T04:00","2026-12-05T05:00","2026-12-05T06:00","2026-12-05T07:00","2026-12-05T08:00","2026-12-05T09:00","2026-12-05T10:00","2026-12-05T11:00","2026-12-05T12:00","2026-12-05T13:00","2026-12-05T14:00","2026-12-05T15:00","2026-12-05T16:00","2026-12-05T17:00","2026-12-05T18:00","2026-12-05T19:00","2026-12-05T20:00","2026-12-05T21:00","2026-12-05T22:00","2026-12-05T23:00","2026-12-06T00:00","2026-12-06T01:00","2026-12-06T02:00","2026-12-06T03:00","2026-12-06T04:00","2026-12-06T05:00","2026-12-06T06:00","2026-12-06T07:00","2026-12-06T08:00","2026-12-06T09:00","2026-12-06T10:00","2026-12-06T11:00","2026-12-06T12:00","2026-12-06T13:00","2026-12-06T14:00","2026-12-06T15:00","2026-12-06T16:00","2026-12-06T17:00","2026-12-06T18:00","2026-12-06T19:00","2026-12-06T20:00","2026-12-06T21:00","2026-12-06T22:00","2026-12-06T23:00"],"temperature_2m":[1.1,1.2,1.5,2,2.2,2.5,2.6,2.9,3.5,4.4,5.5,5.6,5.5,5.8,6.5,6.9,7.4,8,8,8.2,8.5,8.5,8.6,8.7,8.8,8.9,9,9,9.1,9.1,9.2,9.5,9.7,9.9,10.3,10.7,11,11.4,11.6,11.6,11.3,10.8,10.7,10.3,10.4,10.6,10.8,10.8],"weather_code":[2,3,3,3,3,2,1,3,3,3,3,61,63,65,65,65,63,61,63,61,51,53,55,61,61,3,3,3,3,3,3,3,3,3,3,3,3,3,2,3,2,51,2,53,2,2,2,51],"precipitation_probability":[0,0,0,0,0,0,0,0,0,4,33,72,100,100,100,100,100,100,100,100,100,100,100,100,98,90,79,65,47,27,12,7,7,8,6,5,6,12,21,29,37,45,49,48,44,41,42,46]},"daily":{"time":["2026-12-05","2026-12-06","2026-12-07","2026-12-08","2026-12-09","2026-12-10"],"weather_code":[65,61,61,61,61,61],"temperature_2m_max":[8.8,11.7,13,9.8,8.4,6.6],"temperature_2m_min":[1.1,8.8,8,8.4,3.1,2.9],"precipitation_probability_max":[100,98,98,100,100,92]}}};</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script>
+{
+const {useState,useEffect,useCallback}=React;
+const html=htm.bind(React.createElement);
+
+// ── 설정 ──
+const CITY={name:"수원",lat:37.2636,lon:127.0286};
+const WX_URL=`https://api.open-meteo.com/v1/forecast?latitude=${CITY.lat}&longitude=${CITY.lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,is_day&hourly=temperature_2m,weather_code,precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FSeoul&forecast_days=6&wind_speed_unit=ms`;
+const NEWS={
+  ko:{label:"국내 IT 뉴스",home:"https://www.aitimes.com",feeds:[["AI타임스","https://www.aitimes.com/rss/allArticle.xml",9],["IT조선","https://it.chosun.com/rss/S1N2.xml",9],["바이라인네트워크","https://byline.network/feed/",0]]},
+  hn:{label:"Hacker News",home:"https://news.ycombinator.com",url:"https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=12"},
+  dev:{label:"DEV 인기글",home:"https://dev.to/top/week",url:"https://dev.to/api/articles?top=7&per_page=12"}
+};
+const ENGINES={google:["Google","https://www.google.com/search?q="],naver:["네이버","https://search.naver.com/search.naver?query="],ddg:["DuckDuckGo","https://duckduckgo.com/?q="]};
+const DEFAULT_LINKS=[{n:"Gmail",u:"https://mail.google.com"},{n:"YouTube",u:"https://www.youtube.com"},{n:"GitHub",u:"https://github.com"},{n:"네이버",u:"https://www.naver.com"},{n:"Claude",u:"https://claude.ai"}];
+
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const pad=n=>String(n).padStart(2,"0");
+const DOW=["일","월","화","수","목","금","토"];
+const hm=d=>`${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const ago=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?"방금":m<60?`${m}분 전`:m<1440?`${Math.round(m/60)}시간 전`:`${Math.round(m/1440)}일 전`};
+
+// WMO 날씨 코드 → [설명, 아이콘 종류]
+function wmo(c){
+  if(c===0)return["맑음","sun"];if(c<=2)return[c===1?"대체로 맑음":"구름 조금","part"];if(c===3)return["흐림","cloud"];
+  if(c<=48)return["안개","fog"];if(c<=57)return["이슬비","rain"];if(c<=67)return["비","rain"];if(c<=77)return["눈","snow"];
+  if(c<=82)return["소나기","rain"];if(c<=86)return["눈 소나기","snow"];return["뇌우","storm"];
+}
+function Icon({code,day=true,cls}){
+  const k=wmo(code)[1];
+  const sun=day?html`<g><circle cx="24" cy="24" r="9" fill="#ffb020"/>${[0,45,90,135,180,225,270,315].map(a=>html`<line key=${a} x1="24" y1="9" x2="24" y2="5" stroke="#ffb020" stroke-width="3" stroke-linecap="round" transform=${`rotate(${a} 24 24)`}/>`)}</g>`
+    :html`<path d="M30 12a12 12 0 1 0 8 19 10 10 0 0 1-8-19z" fill="#f5c451"/>`;
+  const cloud=(x,y,f)=>html`<g transform=${`translate(${x} ${y})`}><path d="M14 34h22a8 8 0 0 0 0-16 11 11 0 0 0-21-2 9 9 0 0 0-1 18z" fill=${f}/><path d="M14 34h22a8 8 0 0 0 5-2H11a9 9 0 0 0 3 2z" fill="rgba(0,0,0,.08)"/></g>`;
+  const drops=html`<g stroke="#2f80ed" stroke-width="2.6" stroke-linecap="round"><line x1="17" y1="40" x2="15" y2="45"/><line x1="25" y1="40" x2="23" y2="45"/><line x1="33" y1="40" x2="31" y2="45"/></g>`;
+  const flakes=html`<g fill="#7fb6f0"><circle cx="16" cy="42" r="2.2"/><circle cx="24" cy="45" r="2.2"/><circle cx="32" cy="42" r="2.2"/></g>`;
+  let body;
+  if(k==="sun")body=sun;
+  else if(k==="part")body=html`<g><g transform="translate(-6 -6) scale(.85)">${sun}</g>${cloud(0,2,"#e9f1fb")}</g>`;
+  else if(k==="cloud")body=html`<g>${cloud(-6,-4,"#c9d6e6")}${cloud(0,2,"#eef3f9")}</g>`;
+  else if(k==="fog")body=html`<g>${cloud(0,-4,"#dbe4ef")}<g stroke="#a9b8cb" stroke-width="3" stroke-linecap="round"><line x1="10" y1="36" x2="38" y2="36"/><line x1="14" y1="42" x2="34" y2="42"/></g></g>`;
+  else if(k==="rain")body=html`<g>${cloud(0,-6,"#dfe8f3")}${drops}</g>`;
+  else if(k==="snow")body=html`<g>${cloud(0,-6,"#eef3f9")}${flakes}</g>`;
+  else body=html`<g>${cloud(0,-6,"#b9c6d8")}<path d="M25 30l-5 9h5l-3 8 9-11h-5l3-6z" fill="#ffb020"/></g>`;
+  return html`<svg class=${cls} viewBox="0 0 48 48" aria-hidden="true">${body}</svg>`;
+}
+
+// 외부 요청이 막힌 곳(Claude 미리보기 등)에서는 게시할 때 받아 둔 최신본(window.__SNAP__)을 보여줌
+const SNAP=window.__SNAP__||null;
+function sampleWeather(){
+  const now=new Date(),h=[],d=[];const base=new Date(now);base.setMinutes(0,0,0);
+  const temps=[2,1,1,0,0,1,3,5,7,8,9,9,8,6,4,3,2,2,1,1,0,0,1,2];
+  for(let i=0;i<24;i++){const t=new Date(base.getTime()+i*3600e3);h.push({t,temp:temps[(t.getHours())%24],code:[0,1,2,3][i%4],p:i%7===0?20:0})}
+  const codes=[1,3,61,2,0,71];for(let i=0;i<6;i++){const t=new Date(now);t.setDate(t.getDate()+i);d.push({t,code:codes[i],max:[9,7,6,8,10,4][i],min:[-1,1,3,0,-2,-4][i],p:[0,10,70,10,0,40][i]})}
+  return{cur:{temp:4,feel:1,hum:48,wind:2.1,code:1,day:now.getHours()>6&&now.getHours()<18},hours:h,days:d,sample:true};
+}
+
+async function getJSON(url){const r=await fetch(url);if(!r.ok)throw new Error(r.status);return r.json()}
+async function getText(url){const r=await fetch(url);if(!r.ok)throw new Error(r.status);return r.text()}
+async function loadWeather(){return parseWx(await getJSON(WX_URL))}
+function parseWx(j){const now=Date.now()-3600e3;
+  const hours=j.hourly.time.map((t,i)=>({t:new Date(t),temp:j.hourly.temperature_2m[i],code:j.hourly.weather_code[i],p:j.hourly.precipitation_probability[i]})).filter(x=>x.t.getTime()>=now).slice(0,24);
+  const days=j.daily.time.map((t,i)=>({t:new Date(t+"T00:00"),code:j.daily.weather_code[i],max:j.daily.temperature_2m_max[i],min:j.daily.temperature_2m_min[i],p:j.daily.precipitation_probability_max[i]}));
+  const c=j.current;return{cur:{temp:c.temperature_2m,feel:c.apparent_temperature,hum:c.relative_humidity_2m,wind:c.wind_speed_10m,code:c.weather_code,day:!!c.is_day},hours,days};
+}
+const R2J="https://api.rss2json.com/v1/api.json?rss_url=";
+const decode=t=>{const d=document.createElement("textarea");let v=t;for(let i=0;i<2;i++){d.innerHTML=v;v=d.value}return v};
+// rss2json이 주는 시각은 언론사마다 시간대가 달라서 피드별로 보정 (tz: 한국시간이면 9, UTC면 0)
+const rssTime=(s,tz)=>Date.parse(s.replace(" ","T")+"Z")-tz*3600e3;
+// 1순위 rss2json, 실패하면 공개 프록시로 RSS 원문을 받아 직접 해석
+async function viaR2J(name,f,tz){const j=await getJSON(R2J+encodeURIComponent(f));if(j.status!=="ok"||!j.items?.length)throw new Error("rss");
+  return j.items.map(it=>({t:decode(it.title).trim(),u:it.link,s:name,time:rssTime(it.pubDate,tz)}))}
+const PROXIES=[u=>"https://api.allorigins.win/raw?url="+encodeURIComponent(u),u=>"https://api.allorigins.win/get?url="+encodeURIComponent(u)];
+const pubTime=(s,tz)=>/[A-Za-z]|[+-]\d\d:?\d\d$/.test(s.slice(10))?Date.parse(s):rssTime(s,tz);
+async function viaProxy(name,f,tz){for(const px of PROXIES){try{let raw=await getText(px(f));if(raw.trim().startsWith("{"))raw=JSON.parse(raw).contents||"";const x=new DOMParser().parseFromString(raw,"text/xml");
+  const its=[...x.querySelectorAll("item")].map(it=>({t:decode(it.querySelector("title")?.textContent||"").trim(),u:(it.querySelector("link")?.textContent||"").trim(),s:name,time:pubTime((it.querySelector("pubDate")?.textContent||"").trim(),tz)||0}));
+  if(its.length)return its}catch(e){}}throw new Error("proxy")}
+async function loadKo(){
+  const rs=await Promise.allSettled(NEWS.ko.feeds.map(([name,f,tz])=>viaR2J(name,f,tz).catch(()=>viaProxy(name,f,tz)).then(l=>l.filter(x=>x.t&&x.u).slice(0,6).map(x=>({...x,u:x.u.replace(/^http:/,"https:")})))));
+  const all=rs.filter(r=>r.status==="fulfilled").flatMap(r=>r.value);
+  if(!all.length)throw new Error("rss");
+  return all.filter(x=>/^https:\/\//.test(x.u)).sort((a,b)=>b.time-a.time).slice(0,15);
+}
+async function loadNews(src){
+  if(src==="ko")return loadKo();
+  const j=await getJSON(NEWS[src].url);
+  if(src==="hn")return j.hits.map(h=>({t:h.title,u:h.url||`https://news.ycombinator.com/item?id=${h.objectID}`,s:`${h.points}점 · 댓글 ${h.num_comments}`,time:h.created_at_i*1000}));
+  if(src==="dev")return j.map(a=>({t:a.title,u:a.url,s:`${a.user?.name||""} · ♥ ${a.public_reactions_count}`,time:Date.parse(a.published_at)}));
+}
+
+function Clock(){
+  const [now,setNow]=useState(new Date());
+  useEffect(()=>{const id=setInterval(()=>setNow(new Date()),1000);return()=>clearInterval(id)},[]);
+  const h=now.getHours();const greet=h<5?"늦은 밤이에요":h<11?"좋은 아침이에요":h<14?"즐거운 점심 되세요":h<18?"좋은 오후예요":"편안한 저녁 되세요";
+  return html`<div><p class="greet">${greet}</p>
+    <div class="clock" aria-live="off">${pad(h)}:${pad(now.getMinutes())}<small>${pad(now.getSeconds())}</small></div>
+    <p class="date">${now.getFullYear()}년 ${now.getMonth()+1}월 ${now.getDate()}일 ${DOW[now.getDay()]}요일</p></div>`;
+}
+
+function Search(){
+  const [eng,setEng]=useState(store.get("sp.engine","google"));const [q,setQ]=useState("");
+  const go=e=>{e.preventDefault();const v=q.trim();if(!v)return;const url=ENGINES[eng][1]+encodeURIComponent(v);
+    if(window.top===window)location.href=url;else{const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener";a.click()}};
+  return html`<form class="search" role="search" onSubmit=${go}>
+    <select aria-label="검색 엔진" value=${eng} onChange=${e=>{setEng(e.target.value);store.set("sp.engine",e.target.value)}}>
+      ${Object.entries(ENGINES).map(([k,v])=>html`<option key=${k} value=${k}>${v[0]}</option>`)}</select>
+    <input id="q" type="search" autofocus placeholder="무엇이든 검색하세요" value=${q} onInput=${e=>setQ(e.target.value)} aria-label="검색어"/>
+    <button type="submit">검색</button></form>`;
+}
+
+function Links(){
+  const [list,setList]=useState(store.get("sp.links",DEFAULT_LINKS));const [adding,setAdding]=useState(false);const [n,setN]=useState("");const [u,setU]=useState("");
+  const save=l=>{setList(l);store.set("sp.links",l)};
+  const add=e=>{e.preventDefault();let url=u.trim();if(!n.trim()||!url)return;if(!/^https?:\/\//.test(url))url="https://"+url;save([...list,{n:n.trim(),u:url}]);setN("");setU("");setAdding(false)};
+  return html`<div><div class="links">
+    ${list.map((l,i)=>html`<span class="lk" key=${i}><a href=${l.u} style=${{display:"flex",alignItems:"center",gap:"8px"}}><i>${l.n.slice(0,1)}</i>${l.n}</a>
+      <button class="x" aria-label=${l.n+" 삭제"} title="삭제" onClick=${()=>save(list.filter((_,j)=>j!==i))}>×</button></span>`)}
+    <button class="ghost" onClick=${()=>setAdding(!adding)}>${adding?"닫기":"+ 바로가기"}</button></div>
+    ${adding&&html`<form class="addf" onSubmit=${add}><input placeholder="이름" value=${n} onInput=${e=>setN(e.target.value)} aria-label="바로가기 이름"/>
+      <input placeholder="주소 (예: naver.com)" value=${u} onInput=${e=>setU(e.target.value)} aria-label="바로가기 주소"/><button class="tab" type="submit">추가</button></form>`}</div>`;
+}
+
+function Refresh({onClick,busy}){return html`<button class="ref" onClick=${onClick} aria-label="새로고침" title="새로고침"><svg class=${busy?"spin":""} width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></button>`}
+
+function Weather({onSample}){
+  const [wx,setWx]=useState(null);const [busy,setBusy]=useState(false);const [at,setAt]=useState(null);
+  const run=useCallback(async()=>{setBusy(true);try{setWx(await loadWeather());setAt(new Date())}catch(e){
+    if(SNAP?.wx){setWx(w=>w&&!w.snap?w:{...parseWx(SNAP.wx),snap:true});setAt(new Date(SNAP.at));onSample(SNAP.at)}
+    else{setWx(w=>w&&!w.sample?w:sampleWeather());setAt(new Date());onSample(0)}}setBusy(false)},[]);
+  useEffect(()=>{run();const id=setInterval(run,15*60e3);return()=>clearInterval(id)},[run]);
+  if(!wx)return html`<section class="card"><div class="hd"><h2>${CITY.name} 날씨</h2></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></section>`;
+  const c=wx.cur,[desc]=wmo(c.code),today=wx.days[0];
+  const lo=Math.min(...wx.days.map(d=>d.min)),hi=Math.max(...wx.days.map(d=>d.max)),span=Math.max(1,hi-lo);
+  return html`<section class="card" aria-label="수원 날씨">
+    <div class="hd"><h2>${CITY.name} 날씨</h2><span class="meta">${at&&hm(at)+" 기준"} <${Refresh} onClick=${run} busy=${busy}/></span></div>
+    <div class="sky"><${Icon} code=${c.code} day=${c.day} cls="big"/>
+      <div><div class="tmp">${Math.round(c.temp)}<sup>°C</sup></div><div class="desc">${desc}</div>
+      <div class="hilo">최고 ${Math.round(today.max)}° · 최저 ${Math.round(today.min)}°</div></div>
+      <div class="facts"><div class="fact"><span>체감</span><b>${Math.round(c.feel)}°</b></div>
+        <div class="fact"><span>습도</span><b>${Math.round(c.hum)}%</b></div><div class="fact"><span>바람</span><b>${c.wind.toFixed(1)} m/s</b></div></div></div>
+    <div class="hours" role="list" aria-label="시간별 예보">${wx.hours.map((h,i)=>html`<div class="hr" role="listitem" key=${i}>
+      <div>${i===0?"지금":h.t.getHours()+"시"}</div><${Icon} code=${h.code} day=${h.t.getHours()>=7&&h.t.getHours()<18}/><b>${Math.round(h.temp)}°</b><div class="p">${h.p>=20?h.p+"%":""}</div></div>`)}</div>
+    <div class="days">${wx.days.map((d,i)=>html`<div class="dy" key=${i}>
+      <span>${i===0?"오늘":DOW[d.t.getDay()]+"요일"}</span><${Icon} code=${d.code}/><span class="p">${d.p>=20?d.p+"%":""}</span>
+      <span class="bar"><i style=${{left:((d.min-lo)/span*100)+"%",right:((hi-d.max)/span*100)+"%"}}></i></span>
+      <span class="lo">${Math.round(d.min)}°</span><span class="hi">${Math.round(d.max)}°</span></div>`)}</div>
+  </section>`;
+}
+
+function News({onSample}){
+  const [src,setSrc]=useState(store.get("sp.news","ko"));const [items,setItems]=useState(null);const [busy,setBusy]=useState(false);const [err,setErr]=useState(false);
+  const run=useCallback(async()=>{setBusy(true);setErr(false);try{setItems(await loadNews(src))}catch(e){const sn=SNAP?.news?.[src];
+    if(sn?.length){setItems(x=>x&&x.length&&!x.snap?x:Object.assign([...sn],{snap:true}));onSample(SNAP.at)}else{setItems(x=>x&&x.length?x:[]);setErr(true);onSample(0)}}setBusy(false)},[src]);
+  useEffect(()=>{setItems(null);setErr(false);run();const id=setInterval(run,30*60e3);return()=>clearInterval(id)},[run]);
+  const pick=k=>{setSrc(k);store.set("sp.news",k)};
+  return html`<section class="card" aria-label="기술 뉴스">
+    <div class="hd"><h2>기술 뉴스</h2><span class="meta"><${Refresh} onClick=${run} busy=${busy}/></span></div>
+    <div class="tabs" role="tablist">${Object.entries(NEWS).map(([k,v])=>html`<button key=${k} class="tab" role="tab" aria-selected=${src===k} onClick=${()=>pick(k)}>${v.label}</button>`)}</div>
+    ${!items?html`<div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>`
+     :err&&!items.length?html`<p class="msg">지금은 뉴스를 불러오지 못했어요. 잠시 후 새로고침을 누르거나 <a href=${NEWS[src].home} target="_blank" rel="noopener" style=${{color:"var(--blue)",textDecoration:"underline"}}>${src==="ko"?"AI타임스":NEWS[src].label}에서 직접 보기</a></p>`
+     :html`<ol class="news">${items.map((it,i)=>html`<li key=${i}><a href=${it.u} target="_blank" rel="noopener"><span class="n">${i+1}</span>
+        <span><div class="t">${it.t}</div><div class="s">${[it.s,it.time?ago(it.time):""].filter(Boolean).join(" · ")}</div></span></a></li>`)}</ol>`}
+  </section>`;
+}
+
+function App(){
+  const [sample,setSample]=useState(null);const mark=useCallback(t=>setSample(s=>s===null||t===0?t:s),[]);
+  const when=t=>{const d=new Date(t);return `${d.getMonth()+1}월 ${d.getDate()}일 ${hm(d)}`};
+  return html`<div class="wrap">
+    <header class="top"><${Clock}/><${Search}/><${Links}/></header>
+    <main class="grid"><${Weather} onSample=${mark}/><${News} onSample=${mark}/></main>
+    <p class="note">${sample!==null?(sample?`지금 화면에서는 외부 연결이 막혀 있어 ${when(sample)} 기준으로 받아 둔 날씨와 뉴스를 보여줘요. index.html 파일을 브라우저에서 직접 열면 실시간으로 갱신돼요.`:"외부 데이터를 불러오지 못해 날씨는 예시로 보여주고 있어요. 잠시 후 새로고침해 주세요.")
+      :"날씨: Open-Meteo · 뉴스: AI타임스·IT조선·바이라인네트워크, Hacker News, DEV · 날씨는 15분, 뉴스는 30분마다 자동 갱신"}</p>
+  </div>`;
+}
+ReactDOM.createRoot(document.getElementById("root")).render(html`<${App}/>`);
+}
+</script>
+</body>
+</html>
